@@ -5,9 +5,10 @@ import { pokemonRoutes } from '../infrastructure/http/routes/pokemonRoutes';
 import { errorHandler } from '@infrastructure/http/middlewares/errorHandler';
 import { trainerRoutes } from '@infrastructure/http/routes/trainerRoutes';
 import { pokedexRoutes } from '@infrastructure/http/routes/pokedexRoutes';
+import { env } from '@main/config/env';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = env.PORT || 3000;
 
 app.use(express.json());
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
