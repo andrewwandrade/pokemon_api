@@ -1,6 +1,8 @@
+import { RefreshToken, CreateRefreshTokenData } from '@domain/entities/refreshToken';
+
 export interface IRefreshTokenRepository {
-  save(data: { tokenHash: string; trainerId: string; expiresAt: Date }): Promise<void>;
-  findByHash(tokenHash: string): Promise<{ id: string; trainerId: string; expiresAt: Date; revokedAt: Date | null } | null>;
+  save(data: CreateRefreshTokenData): Promise<RefreshToken>;
+  findByHash(tokenHash: string): Promise<RefreshToken | null>;
   revoke(id: string): Promise<void>;
   revokeAllByTrainer(trainerId: string): Promise<void>;
 }
