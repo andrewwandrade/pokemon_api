@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { CreateTrainerUseCase } from '@application/use-cases/createTrainer';
 import { GetTrainerTeamUseCase } from '@application/use-cases/getTrainerTeamUseCase';
 import { listTrainersUseCase } from '@application/use-cases/listTrainers';
+import { toTrainerResponse } from '@application/dtos/trainerResponseDTO';
 
 export class TrainerController {
   constructor(
@@ -11,9 +12,9 @@ export class TrainerController {
   ) {}
 
   create = async (_req: Request, res: Response) => {
-    const { name, email } = res.locals.validated.body;
-    const trainer = await this.createTrainer.execute({ name, email });
-    return res.status(201).json(trainer);
+    const { name, email, password } = res.locals.validated.body;
+    const trainer = await this.createTrainer.execute({ name, email, password });
+    return res.status(201).json(toTrainerResponse(trainer));
   };
 
   team = async (_req: Request, res: Response) => {
@@ -24,6 +25,6 @@ export class TrainerController {
 
   list = async (_req: Request, res: Response) => {
     const trainers = await this.listTrainers.execute();
-    return res.status(200).json(trainers);
+    return res.status(200).json(trainers.map(toTrainerResponse));
   };
 }

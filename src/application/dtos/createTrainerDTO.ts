@@ -1,3 +1,5 @@
-import { CreateTrainerData } from '@domain/entities/trainer';
-
-export type CreateTrainerDTO = CreateTrainerData;
+export interface CreateTrainerDTO {
+  name: string;
+  email: string;
+  password: string;
+}
