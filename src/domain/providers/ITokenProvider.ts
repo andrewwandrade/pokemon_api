@@ -7,4 +7,6 @@ export interface ITokenProvider {
   generateRefreshToken(payload: TokenPayload): string;
   verifyAccessToken(token: string): TokenPayload;
   verifyRefreshToken(token: string): TokenPayload;
+  getExpiration(token: string): Date;
+  hashToken(token: string): string;
 }
