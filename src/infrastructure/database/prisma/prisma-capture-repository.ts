@@ -38,6 +38,15 @@ export class PrismaCaptureRepository implements ICaptureRepository {
     return rows.map((row) => this.toDomain(row));
   }
 
+  async findById(id: string): Promise<Capture | null> {
+    const row = await this.prisma.capture.findUnique({ where: { id } });
+    return row ? this.toDomain(row) : null;
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.prisma.capture.delete({ where: { id } });
+  }
+
   private toDomain(row: CaptureRow): Capture {
     return {
       id: row.id,

@@ -1,6 +1,6 @@
 import { PrismaClient, Trainer as TrainerRow } from '@prisma/client';
 import { ITrainerRepository } from '@domain/repositories/ITrainerRepository';
-import { CreateTrainerData, Trainer } from '@domain/entities/trainer';
+import { CreateTrainerData, Trainer, Role } from '@domain/entities/trainer';
 
 export class PrismaTrainerRepository implements ITrainerRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -10,6 +10,8 @@ export class PrismaTrainerRepository implements ITrainerRepository {
       data: {
         name: data.name,
         email: data.email.trim().toLowerCase(),
+        passwordHash: data.passwordHash,
+        role: data.role,
       },
     });
     return this.toDomain(row);
@@ -33,11 +35,21 @@ export class PrismaTrainerRepository implements ITrainerRepository {
     return rows.map((row) => this.toDomain(row));
   }
 
+  async updateRole(id: string, role: Role): Promise<Trainer> {
+    const row = await this.prisma.trainer.update({
+      where: { id },
+      data: { role },
+    });
+    return this.toDomain(row);
+  }
+
   private toDomain(row: TrainerRow): Trainer {
     return {
       id: row.id,
       name: row.name,
       email: row.email,
+      passwordHash: row.passwordHash,
+      role: row.role,
       createdAt: row.createdAt,
     };
   }
