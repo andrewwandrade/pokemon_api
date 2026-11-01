@@ -3,7 +3,7 @@ import { NotFoundError } from "@domain/errors/not-found-error";
 import { ForbiddenError } from "@domain/errors/forbidden-error";
 import { ReleasePokemonDTO } from "@application/dtos/releasePokemonDTO";
 
-export class ReleasePokemon {
+export class ReleasePokemonUseCase {
   constructor(private readonly captures: ICaptureRepository) {}
 
   async execute({ captureId, requesterId, requesterRole }: ReleasePokemonDTO) {
