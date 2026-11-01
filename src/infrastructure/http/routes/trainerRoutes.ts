@@ -131,9 +131,124 @@ trainerRoutes.get(
 trainerRoutes.patch(
   '/trainers/:id/role',
   ensureAuthenticated,
-  ensureRole('ADMIN'), 
+  ensureRole('ADMIN'),
   validateRequest(changeRoleSchema),
-  (req, res) => trainerController.changeRole(req, res),
+  (req, res) => {
+    /*
+    #swagger.tags = ['Trainers']
+    #swagger.summary = 'Altera o papel de um treinador'
+    #swagger.description = 'Atualiza o papel (role) de um treinador existente. Apenas usuários com papel ADMIN podem executar esta ação.'
+    #swagger.deprecated = false
+    #swagger.security = [{ bearerAuth: [] }]
+    #swagger.parameters['id'] = {
+      in: 'path',
+      type: 'string',
+      required: true,
+      description: 'ID do treinador que terá o papel alterado',
+      example: '3f2b8c1e-5a4d-4e7b-9c1a-2d6f8e9a0b11'
+    }
+    #swagger.requestBody = {
+      required: true,
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              role: {
+                type: 'string',
+                enum: ['TRAINER', 'GYM_LEADER', 'ADMIN'],
+                example: 'GYM_LEADER'
+              }
+            },
+            required: ['role']
+          }
+        }
+      }
+    }
+    #swagger.responses[200] = {
+      description: 'Papel alterado com sucesso',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', example: '3f2b8c1e-5a4d-4e7b-9c1a-2d6f8e9a0b11' },
+              name: { type: 'string', example: 'Ash Ketchum' },
+              email: { type: 'string', example: 'ash@pokemon.com' },
+              role: { type: 'string', example: 'GYM_LEADER' }
+            }
+          }
+        }
+      }
+    }
+    #swagger.responses[400] = {
+      description: 'ID ou papel inválido',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              message: { type: 'string', example: 'Dados inválidos.' }
+            }
+          }
+        }
+      }
+    }
+    #swagger.responses[401] = {
+      description: 'Token ausente, inválido ou expirado',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              message: { type: 'string', example: 'Não autenticado.' }
+            }
+          }
+        }
+      }
+    }
+    #swagger.responses[403] = {
+      description: 'Sem permissão (requer papel ADMIN)',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              message: { type: 'string', example: 'Acesso negado.' }
+            }
+          }
+        }
+      }
+    }
+    #swagger.responses[404] = {
+      description: 'Treinador não encontrado',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              message: { type: 'string', example: 'Treinador não encontrado.' }
+            }
+          }
+        }
+      }
+    }
+    #swagger.responses[429] = {
+      description: 'Muitas requisições',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              message: { type: 'string', example: 'Muitas requisições. Tente novamente mais tarde.' }
+            }
+          }
+        }
+      }
+    }
+    */
+    return trainerController.changeRole(req, res);
+  },
 );
 
 export { trainerRoutes };
