@@ -16,6 +16,9 @@
     "type": "git",
     "url": "git+https://github.com/andrewwandrade/pokemon_api.git"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
