@@ -55,6 +55,8 @@ const endpointsFiles = [
   path.resolve(__dirname, '../../infrastructure/http/routes/pokemonRoutes.ts'),
   path.resolve(__dirname, '../../infrastructure/http/routes/trainerRoutes.ts'),
   path.resolve(__dirname, '../../infrastructure/http/routes/pokedexRoutes.ts'),
+  path.resolve(__dirname, '../../infrastructure/http/routes/authRoutes.ts'),
+  path.resolve(__dirname, '../../infrastructure/http/routes/meRoutes.ts'),
 ];
 
 swaggerAutogen({
