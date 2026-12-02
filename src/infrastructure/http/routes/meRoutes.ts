@@ -26,7 +26,7 @@ meRoutes.post(
           schema: {
             type: 'object',
             properties: {
-              pokemonId: { type: 'string', example: '1' }
+              pokemonName: { type: 'string', example: 'Mewtwo' }
             },
             required: ['pokemonId']
           }

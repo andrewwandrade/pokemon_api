@@ -1324,9 +1324,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "pokemonId": {
+                  "pokemonName": {
                     "type": "string",
-                    "example": "1"
+                    "example": "Mewtwo"
                   }
                 },
                 "required": [
