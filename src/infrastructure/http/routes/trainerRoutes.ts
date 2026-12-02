@@ -12,13 +12,13 @@ const trainerController = makeTrainerController();
 trainerRoutes.get(
   '/trainers',
   ensureAuthenticated,
-  ensureRole('ADMIN'),
   (req, res) => {
   /* 
       #swagger.tags = ['Trainers'] 
       #swagger.summary = 'Lista todos os treinadores' 
       #swagger.description = 'Retorna todos os treinadores cadastrados.' 
       #swagger.deprecated = false 
+      #swagger.security = [{ bearerAuth: [] }]
       #swagger.responses[200] = { 
         description: 'Lista de treinadores retornada com sucesso', 
         content: { 
