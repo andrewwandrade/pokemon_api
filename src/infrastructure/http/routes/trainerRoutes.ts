@@ -65,6 +65,7 @@ trainerRoutes.get(
     #swagger.summary = 'Lista o time ativo do treinador'
     #swagger.description = 'Retorna os Pokémons capturados que estão no time ativo (máximo de 6).'
     #swagger.deprecated = false
+    #swagger.security = [{ bearerAuth: [] }]
     #swagger.parameters['trainerId'] = {
       in: 'path',
       type: 'string',
