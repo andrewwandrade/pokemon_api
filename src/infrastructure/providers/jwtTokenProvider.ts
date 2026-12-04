@@ -2,7 +2,7 @@ import jwt, { SignOptions } from 'jsonwebtoken';
 import { ITokenProvider, TokenPayload } from '@domain/providers/ITokenProvider';
 import { UnauthorizedError } from '@domain/errors/unauthorized-error';
 import { env } from '@main/config/env';
-import { createHash } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 
 export class JwtTokenProvider implements ITokenProvider {
   generateAccessToken(p: TokenPayload) {
@@ -15,6 +15,7 @@ export class JwtTokenProvider implements ITokenProvider {
   generateRefreshToken(p: TokenPayload) {
     return jwt.sign({ role: p.role }, env.JWT_REFRESH_SECRET, {
       subject: p.sub,
+      jwtid: randomUUID(),
       expiresIn: env.JWT_REFRESH_EXPIRES_IN,
     } as SignOptions);
   }
