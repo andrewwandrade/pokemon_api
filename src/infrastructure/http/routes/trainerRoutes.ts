@@ -129,7 +129,7 @@ trainerRoutes.get(
 trainerRoutes.patch(
   '/trainers/:id/role',
   ensureAuthenticated,
-  ensureRole('ADMIN', 'GYM_LEADER'),
+  ensureRole('ADMIN'),
   validateRequest(changeRoleSchema),
   (req, res) => {
     /*
