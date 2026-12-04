@@ -2,8 +2,9 @@ import axios, { AxiosInstance } from 'axios';
 import {
   IPokeApiGateway,
   PokeApiPokemon,
-} from '@domain/repositories/IPokeAPIGateway';
+} from '@domain/providers/IPokeAPIGateway';
 import { ExternalServiceError } from '@domain/errors/external-service-error';
+import { env } from '@main/config/env';
 
 interface PokeApiResponse {
   id: number;
@@ -21,10 +22,7 @@ interface PokeApiResponse {
 export class AxiosPokeApiGateway implements IPokeApiGateway {
   private readonly http: AxiosInstance;
 
-  constructor(
-    baseURL: string = process.env.POKEAPI_BASE_URL ??
-      'https://pokeapi.co/api/v2',
-  ) {
+  constructor(baseURL: string = env.POKEAPI_BASE_URL) {
     this.http = axios.create({ baseURL, timeout: 5000 });
   }
 

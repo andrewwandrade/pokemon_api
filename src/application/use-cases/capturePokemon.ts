@@ -1,6 +1,6 @@
 import { ITrainerRepository } from '@domain/repositories/ITrainerRepository';
 import { ICaptureRepository } from '@domain/repositories/ICaptureRepository';
-import { IPokeApiGateway } from '@domain/repositories/IPokeAPIGateway';
+import { IPokeApiGateway } from '@domain/providers/IPokeAPIGateway';
 import { Capture, maxActive } from '@domain/entities/capture';
 import { NotFoundError } from '@domain/errors/not-found-error';
 import { TeamFullError } from '@domain/errors/team-full-error';

@@ -1,7 +1,7 @@
 import {
   IPokeApiGateway,
   PokeApiPokemon,
-} from '@domain/repositories/IPokeAPIGateway';
+} from '@domain/providers/IPokeAPIGateway';
 import { NotFoundError } from '@domain/errors/not-found-error';
 
 export class SearchPokedexUseCase {
