@@ -129,13 +129,13 @@ trainerRoutes.get(
 trainerRoutes.patch(
   '/trainers/:id/role',
   ensureAuthenticated,
-  ensureRole('ADMIN'),
+  ensureRole('ADMIN', 'GYM_LEADER'),
   validateRequest(changeRoleSchema),
   (req, res) => {
     /*
     #swagger.tags = ['Trainers']
     #swagger.summary = 'Altera o papel de um treinador'
-    #swagger.description = 'Atualiza o papel (role) de um treinador existente. Apenas usuários com papel ADMIN podem executar esta ação.'
+    #swagger.description = 'Atualiza o papel (role) de um treinador existente. Apenas usuários com papel ADMIN ou GYM_LEADER podem executar esta ação.'
     #swagger.deprecated = false
     #swagger.security = [{ bearerAuth: [] }]
     #swagger.parameters['id'] = {
@@ -206,7 +206,7 @@ trainerRoutes.patch(
       }
     }
     #swagger.responses[403] = {
-      description: 'Sem permissão (requer papel ADMIN)',
+      description: 'Sem permissão (requer papel ADMIN ou GYM_LEADER)',
       content: {
         'application/json': {
           schema: {
