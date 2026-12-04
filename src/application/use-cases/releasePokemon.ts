@@ -1,7 +1,7 @@
-import { ICaptureRepository } from "@domain/repositories/ICaptureRepository";
-import { NotFoundError } from "@domain/errors/not-found-error";
-import { ForbiddenError } from "@domain/errors/forbidden-error";
-import { ReleasePokemonDTO } from "@application/dtos/releasePokemonDTO";
+import { ICaptureRepository } from '@domain/repositories/ICaptureRepository';
+import { NotFoundError } from '@domain/errors/not-found-error';
+import { ForbiddenError } from '@domain/errors/forbidden-error';
+import { ReleasePokemonDTO } from '@application/dtos/releasePokemonDTO';
 
 export class ReleasePokemonUseCase {
   constructor(private readonly captures: ICaptureRepository) {}

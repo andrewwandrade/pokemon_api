@@ -2,18 +2,18 @@ import { Router } from 'express';
 import { makeMeController } from '@main/factories/meController.factory';
 import { ensureAuthenticated } from '@infrastructure/http/middlewares/ensureAuthenticated';
 import { validateRequest } from '@infrastructure/http/middlewares/validateRequest';
-import { catchSchema, releaseSchema } from '@infrastructure/http/schemas/authSchema';
+import {
+  catchSchema,
+  releaseSchema,
+} from '@infrastructure/http/schemas/authSchema';
 
 const meRoutes = Router();
 const meController = makeMeController();
 
 meRoutes.use('/me', ensureAuthenticated);
 
-meRoutes.post(
-  '/me/team/catch',
-  validateRequest(catchSchema),
-  (req, res) => {
-    /*
+meRoutes.post('/me/team/catch', validateRequest(catchSchema), (req, res) => {
+  /*
     #swagger.tags = ['Me']
     #swagger.summary = 'Captura um pokémon para o time'
     #swagger.description = 'Adiciona um pokémon ao time do treinador autenticado.'
@@ -102,9 +102,8 @@ meRoutes.post(
       }
     }
     */
-    return meController.catch(req, res);
-  },
-);
+  return meController.catch(req, res);
+});
 
 meRoutes.delete(
   '/me/team/:captureId',

@@ -9,10 +9,7 @@ import { changeRoleSchema } from '@infrastructure/http/schemas/authSchema';
 const trainerRoutes = Router();
 const trainerController = makeTrainerController();
 
-trainerRoutes.get(
-  '/trainers',
-  ensureAuthenticated,
-  (req, res) => {
+trainerRoutes.get('/trainers', ensureAuthenticated, (req, res) => {
   /* 
       #swagger.tags = ['Trainers'] 
       #swagger.summary = 'Lista todos os treinadores' 

@@ -3,7 +3,9 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import { env } from '@main/config/env';
 
-const allowedOrigins = env.CORS_ORIGIN.split(',').map((origin) => origin.trim()).filter(Boolean);
+const allowedOrigins = env.CORS_ORIGIN.split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 export const helmetMiddleware = helmet();
 
@@ -27,5 +29,7 @@ export const authRateLimiter = rateLimit({
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   skipSuccessfulRequests: true,
-  message: { error: 'Muitas tentativas de autenticação. Aguarde alguns minutos.' },
+  message: {
+    error: 'Muitas tentativas de autenticação. Aguarde alguns minutos.',
+  },
 });

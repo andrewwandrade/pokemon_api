@@ -1,4 +1,4 @@
-import { TrainerResponseDTO } from "./trainerResponseDTO";
+import { TrainerResponseDTO } from './trainerResponseDTO';
 
 export interface LoginDTO {
   email: string;

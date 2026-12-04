@@ -16,8 +16,10 @@ export class LoginTrainer {
 
   async execute({ email, password }: LoginDTO) {
     const trainer = await this.trainers.findByEmail(email.toLowerCase());
-    const valid = trainer && (await this.hasher.compare(password, trainer.passwordHash));
-    if (!trainer || !valid) throw new UnauthorizedError('Credenciais inválidas');
+    const valid =
+      trainer && (await this.hasher.compare(password, trainer.passwordHash));
+    if (!trainer || !valid)
+      throw new UnauthorizedError('Credenciais inválidas');
 
     const payload = { sub: trainer.id, role: trainer.role };
     const accessToken = this.tokens.generateAccessToken(payload);

@@ -1,6 +1,9 @@
 import { PrismaClient, RefreshToken as RefreshTokenRow } from '@prisma/client';
 import { IRefreshTokenRepository } from '@domain/repositories/IRefreshTokenRepository';
-import { CreateRefreshTokenData, RefreshToken} from '@domain/entities/refreshToken';
+import {
+  CreateRefreshTokenData,
+  RefreshToken,
+} from '@domain/entities/refreshToken';
 
 export class PrismaRefreshTokenRepository implements IRefreshTokenRepository {
   constructor(private readonly prisma: PrismaClient) {}

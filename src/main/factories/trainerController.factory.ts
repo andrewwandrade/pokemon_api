@@ -21,5 +21,10 @@ export function makeTrainerController(): TrainerController {
     captureRepository,
   );
 
-  return new TrainerController(createTrainer, getTrainerTeam, listTrainer, changeTrainerRole);
+  return new TrainerController(
+    createTrainer,
+    getTrainerTeam,
+    listTrainer,
+    changeTrainerRole,
+  );
 }

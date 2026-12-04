@@ -1,4 +1,4 @@
-import { Role } from "@domain/entities/trainer";
+import { Role } from '@domain/entities/trainer';
 
 declare global {
   namespace Express {

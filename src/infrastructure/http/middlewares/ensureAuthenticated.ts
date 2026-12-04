@@ -9,7 +9,8 @@ export const ensureAuthenticated: RequestHandler = (req, _res, next) => {
   if (!header) throw new UnauthorizedError('Token não informado');
 
   const [scheme, token] = header.split(' ');
-  if (scheme !== 'Bearer' || !token) throw new UnauthorizedError('Formato do token inválido');
+  if (scheme !== 'Bearer' || !token)
+    throw new UnauthorizedError('Formato do token inválido');
 
   const payload = tokenProvider.verifyAccessToken(token);
   req.user = { id: payload.sub, role: payload.role };

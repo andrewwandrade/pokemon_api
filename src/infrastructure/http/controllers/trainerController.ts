@@ -45,5 +45,5 @@ export class TrainerController {
     });
 
     res.status(200).json(trainer);
-  }
+  };
 }

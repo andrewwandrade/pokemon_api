@@ -7,4 +7,7 @@ export interface RefreshToken {
   createdAt: Date;
 }
 
-export type CreateRefreshTokenData = Pick<RefreshToken, 'tokenHash' | 'trainerId' | 'expiresAt'>;
+export type CreateRefreshTokenData = Pick<
+  RefreshToken,
+  'tokenHash' | 'trainerId' | 'expiresAt'
+>;

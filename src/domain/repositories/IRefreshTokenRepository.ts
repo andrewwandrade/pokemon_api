@@ -1,4 +1,7 @@
-import { RefreshToken, CreateRefreshTokenData } from '@domain/entities/refreshToken';
+import {
+  RefreshToken,
+  CreateRefreshTokenData,
+} from '@domain/entities/refreshToken';
 
 export interface IRefreshTokenRepository {
   save(data: CreateRefreshTokenData): Promise<RefreshToken>;

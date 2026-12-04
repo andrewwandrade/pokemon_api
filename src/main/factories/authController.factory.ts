@@ -15,7 +15,7 @@ export const makeAuthController = (): AuthController => {
   const tokenProvider = new JwtTokenProvider();
 
   const registerTrainer = new RegisterTrainer(trainerRepository, hashProvider);
-  
+
   const loginTrainer = new LoginTrainer(
     trainerRepository,
     refreshTokenRepository,
@@ -24,9 +24,9 @@ export const makeAuthController = (): AuthController => {
   );
 
   const refreshAccessToken = new RefreshTokenUseCase(
-      tokenProvider,
-      refreshTokenRepository,
-      trainerRepository, 
+    tokenProvider,
+    refreshTokenRepository,
+    trainerRepository,
   );
 
   return new AuthController(registerTrainer, loginTrainer, refreshAccessToken);

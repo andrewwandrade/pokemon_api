@@ -1,9 +1,13 @@
 import { z } from 'zod';
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import { RegisterTrainer } from '@application/use-cases/registerTrainer';
 import { LoginTrainer } from '@application/use-cases/loginTrainer';
 import { RefreshTokenUseCase } from '@application/use-cases/refreshAccessToken';
-import { registerSchema, loginSchema, refreshSchema } from '../schemas/authSchema';
+import {
+  registerSchema,
+  loginSchema,
+  refreshSchema,
+} from '../schemas/authSchema';
 
 type RegisterBody = z.infer<typeof registerSchema.body>;
 type LoginBody = z.infer<typeof loginSchema.body>;
@@ -18,7 +22,11 @@ export class AuthController {
 
   async register(_req: Request, res: Response): Promise<void> {
     const { name, email, password } = res.locals.validated.body as RegisterBody;
-    const trainer = await this.registerTrainer.execute({ name, email, password });
+    const trainer = await this.registerTrainer.execute({
+      name,
+      email,
+      password,
+    });
 
     res.status(201).json(trainer);
   }

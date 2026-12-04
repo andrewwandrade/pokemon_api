@@ -1,6 +1,9 @@
 import { Role } from '@domain/entities/trainer';
 
-export interface TokenPayload { sub: string; role: Role }
+export interface TokenPayload {
+  sub: string;
+  role: Role;
+}
 
 export interface ITokenProvider {
   generateAccessToken(payload: TokenPayload): string;

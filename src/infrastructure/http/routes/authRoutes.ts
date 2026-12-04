@@ -2,7 +2,11 @@ import { Router } from 'express';
 import { makeAuthController } from '@main/factories/authController.factory';
 import { validateRequest } from '@infrastructure/http/middlewares/validateRequest';
 import { authRateLimiter } from '@infrastructure/http/middlewares/security';
-import { registerSchema, loginSchema, refreshSchema } from '@infrastructure/http/schemas/authSchema';
+import {
+  registerSchema,
+  loginSchema,
+  refreshSchema,
+} from '@infrastructure/http/schemas/authSchema';
 
 const authRoutes = Router();
 const authController = makeAuthController();

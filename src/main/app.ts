@@ -7,34 +7,35 @@ import { trainerRoutes } from '@infrastructure/http/routes/trainerRoutes';
 import { pokedexRoutes } from '@infrastructure/http/routes/pokedexRoutes';
 import { authRoutes } from '@infrastructure/http/routes/authRoutes';
 import { meRoutes } from '@infrastructure/http/routes/meRoutes';
-import { 
-    helmetMiddleware, 
-    globalRateLimiter, 
-    corsMiddleware 
+import {
+  helmetMiddleware,
+  globalRateLimiter,
+  corsMiddleware,
 } from '@infrastructure/http/middlewares/security';
-import { env } from '@main/config/env';
 
-export function createApp(){
-    const app = express();
-    
-    app.set('trust proxy', 1);
+export function createApp() {
+  const app = express();
 
-    app.use(express.json());
-    app.use(helmetMiddleware);
-    app.use(corsMiddleware);
-    app.use(globalRateLimiter);
+  app.set('trust proxy', 1);
 
-    app.get('/health', (_req, res) => { res.json({ status: 'ok' }); });
+  app.use(express.json());
+  app.use(helmetMiddleware);
+  app.use(corsMiddleware);
+  app.use(globalRateLimiter);
 
-    app.use('/api/v1', pokemonRoutes);
-    app.use('/api/v1', trainerRoutes);
-    app.use('/api/v1', pokedexRoutes);
-    app.use('/api/v1', authRoutes);
-    app.use('/api/v1', meRoutes);
+  app.get('/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
 
-    app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+  app.use('/api/v1', pokemonRoutes);
+  app.use('/api/v1', trainerRoutes);
+  app.use('/api/v1', pokedexRoutes);
+  app.use('/api/v1', authRoutes);
+  app.use('/api/v1', meRoutes);
 
-    app.use(errorHandler);
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-    return app;
+  app.use(errorHandler);
+
+  return app;
 }
