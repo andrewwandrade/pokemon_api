@@ -7,6 +7,8 @@ app = 'pokemon-api-by-ehq'
 primary_region = 'iad'
 
 [build]
+  dockerfile = "Dockerfile"
+
 [deploy]
   release_command = 'npx prisma migrate deploy'
   seed_command = 'tsx prisma/seed.ts'
