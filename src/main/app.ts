@@ -14,7 +14,7 @@ import {
 } from '@infrastructure/http/middlewares/security';
 
 export function createApp() {
-  const doc = { ...swaggerDoc, servers: [{ url: '/api/v1' }] };
+  const doc = { ...swaggerDocument, servers: [{ url: '/api/v1' }] };
   const app = express();
 
   app.set('trust proxy', 1);
