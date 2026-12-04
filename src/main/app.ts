@@ -14,6 +14,13 @@ import {
 } from '@infrastructure/http/middlewares/security';
 
 export function createApp() {
+    const swaggerDoc = {
+      ...swaggerDocument,
+      servers: [{ url: '/' }],
+      host: undefined,
+      schemes: undefined,
+    };
+
   const app = express();
 
   app.set('trust proxy', 1);
@@ -33,7 +40,7 @@ export function createApp() {
   app.use('/api/v1', authRoutes);
   app.use('/api/v1', meRoutes);
 
-  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 
   app.use(errorHandler);
 
