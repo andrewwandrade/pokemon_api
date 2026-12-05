@@ -1,108 +1,51 @@
-# PokéManager API
+# 🎮 PokéManager API
 
-Projeto desenvolvido para a disciplina de Tópicos Especiais em Engenharia de Software (UFF). 
+Projeto desenvolvido para a disciplina de Tópicos Especiais em Engenharia de Software (UFF). Trata-se de uma API REST para gerenciar treinadores e seus times de Pokémon. Os treinadores se cadastram, capturam Pokémons (dados obtidos da [PokéAPI](https://pokeapi.co/)) e montam um time de até 6 Pokémons.
 
-## Entrega 1: Arquitetura Limpa, Repositório In-Memory e Contrato REST
+Documentação Swagger: https://pokemonapi-production-41561ce1.up.railway.app/api/docs/
 
-### Escopo
+## 🛠️ Tecnologias utilizadas
 
-Criação da estrutura base com Clean Architecture e gerenciamento do catálogo local em memória.
+- Node.js + TypeScript (Clean Architecture)
+- PostgreSQL + Prisma
+- Zod (validação de payloads e variáveis de ambiente)
+- JWT + bcrypt/argon2, Helmet, CORS e Rate Limiter
+- Swagger / OpenAPI 3.0
+- Vitest + Supertest
+- Docker e Docker Compose
+- GitHub Actions (CI)
+- Deploy: Railway e Neon
 
-### Requisitos Técnicos
+## ✨ Funcionalidades
+ 
+- Catálogo local de Pokémons (CRUD)
+- Busca de Pokémons na PokéAPI
+- Cadastro e login de treinadores
+- Captura e liberação de Pokémons (com limite de 6 no time ativo)
+- Controle de acesso por papel (RBAC) para alteração de perfil
+- Respostas que nunca expõem hash de senha ou dados sensíveis
 
-- Configuração do tsconfig.json rigoroso com path aliases (@domain/*, @application/*, etc.).
-- ESLint e Prettier integrados e sem alertas.
-- Interface IPokemonRepository na camada de Domínio e implementação InMemoryPokemonRepository.
-- Rota /api/docs fornecendo a documentação interativa com Swagger / OpenAPI 3.0.
+## 📡 Principais endpoints
+ 
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| POST | `/api/v1/auth/register` | Cadastra um treinador |
+| POST | `/api/v1/auth/login` | Autentica e retorna os tokens |
+| POST | `/api/v1/me/team/catch` | Captura um Pokémon |
+| DELETE | `/api/v1/me/team/:captureId` | Solta um Pokémon do próprio time |
+| GET | `/api/v1/trainers/:trainerId/team` | Lista o time do treinador |
+| PATCH | `/api/v1/trainers/:id/role` | Altera o papel do treinador |
+| GET | `/api/v1/pokedex/search?name=pikachu` | Consulta a PokéAPI |
+| GET | `/api/v1/pokemons` | Lista o catálogo local |
 
-### Estrutura do projeto
+- A lista completa, com exemplos de requisição e resposta, está no Swagger em /api/docs.
 
-```
-/
-│   .eslintrc.json
-│   .gitignore
-│   .prettierrc
-│   package-lock.json
-│   package.json
-│   README.md
-│   tsconfig.json
-│
-└───src
-    ├───application
-    │   ├───dtos
-    │   │       createPokemonDTO.ts
-    │   │       updatePokemonDTO.ts
-    │   │
-    │   └───use-cases
-    │           createPokemon.ts
-    │           deletePokemon.ts
-    │           getPokemonById.ts
-    │           listPokemons.ts
-    │           updatePokemon.ts
-    │
-    ├───domain
-    │   ├───entities
-    │   │       pokemon.ts
-    │   │
-    │   ├───errors
-    │   └───repositories
-    │           IPokemonRepository.ts
-    │
-    ├───infrastructure
-    │   ├───database
-    │   │   └───in-memory
-    │   │           InMemoryPokemonRepository.ts
-    │   │
-    │   └───http
-    │       ├───controllers
-    │       │       pokemonController.ts
-    │       │
-    │       └───routes
-    │               pokemonRoutes.ts
-    │
-    └───main
-        │   server.ts
-        │
-        ├───config
-        │       swagger-generator.ts
-        │       swagger-output.json
-        │
-        └───factories
-                pokemonController.factory.ts
-```
+## ✅ Qualidade e C.I.
 
-### Fluxo de Funcionamento do Projeto
+- O workflow em .github/workflows/ci.yml executa lint, typecheck, testes e build a cada push e pull request.
 
-#### Inicialização
+## 🚀 Deploy
 
-- `server.ts`: Inicializa o servidor, habilita o leitor de JSON e define as rotas base (/api/v1).
-- `pokemonController.factory.ts`: Instancia o repositório em memória, os 5 casos de uso e o controller de Pokémons, conectando todas as dependências.
-
-#### Chegada da requisição
-
-- `pokemonRoutes.ts`: Intercepta a chamada HTTP e direciona o pedido para a função correspondente dentro do controlador.
-
-#### Extração HTTP e validação de entrada
-
-- `pokemonController.ts`: Extrai os parâmetros recebidos, faz validações simples de entrada e repassa os dados para o caso de uso.
-
-#### Regras de negócio e "persistência"
-
-- Use Cases: Executam e validam as regras de negócio da aplicação.
-- `InMemoryPokemonRepository.ts`: Executa a leitura, criação, alteração ou deleção do registro armazenado no array da memória.
-
-#### Resposta ao cliente
-
-- `pokemonController.ts`: Recebe o retorno do caso de uso, define o status HTTP correto e envia o JSON final ao usuário.
-
-## Entrega 2
-
-...
-
-## Entrega 3
-
-...
-
-## Entrega 4
-
-...
+- API: Railway (Docker, usando o Dockerfile do repositório)
+- Banco de dados: Neon (PostgreSQL)
+- As variáveis de ambiente são configuradas no painel do Railway manualmente.
